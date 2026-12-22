@@ -27,8 +27,8 @@ from ultralytics.models.sam import SAM3SemanticPredictor
 # ----------------------------------------------------------------------
 # CONFIG — edit these
 # ----------------------------------------------------------------------
-INPUT_TIF = r"C:\Users\josie\OneDrive - UCB-O365\Quartz Creek and Restoration\Data\Deer Creek\RGB Products\20260623\processed_on_12082026\CLIPPED_deer_creek_orthophoto_12082026.tif"
-OUTPUT_TIF = r"CLIPPED_deer_creek_orthophoto_12082026_output.tif"
+INPUT_TIF = r"path/to/ortho.tif"  # e.g. "CLIPPED_deer_creek_orthophoto_12082026.tif"
+OUTPUT_TIF = r"path/to/output_mask.tif"  # e.g. "CLIPPED_deer_creek_orthophoto_12082026_veg_mask.tif"
 
 TILE_SIZE = 1024          # pixels per side — tune to your GPU memory
 OVERLAP_FRACTION = 0.15   # 15% overlap between neighboring tiles
