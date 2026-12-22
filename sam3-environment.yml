@@ -8,7 +8,6 @@ dependencies:
   - numpy
   - rasterio
   - pytorch
-  - pytorch-gpu          # NVIDIA GPU build; delete this line on a CPU-only machine
   - torchvision
   - pip:
       # OpenCV (cv2) is installed by ultralytics; don't also add it through conda
