@@ -44,7 +44,7 @@ Check that the GPU is visible:
 python -c "import torch; print(torch.cuda.is_available())"
 ```
 
-This should print `True`. On a machine without an NVIDIA GPU, before creating the environment, change `torch==2.14.1+cu126` to `torch` in `environment.yml` and delete the `--extra-index-url` line.
+This should print `True` if you have an NVIDIA GPU. If not, it will print `False`.
 
 ## 4. Edit the settings
 
