@@ -1,5 +1,5 @@
 
-name: sam3-pip
+name: sam3-env
 channels:
   - conda-forge
   - nodefaults
