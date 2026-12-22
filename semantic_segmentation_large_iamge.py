@@ -25,18 +25,19 @@ from ultralytics.models.sam import SAM3SemanticPredictor
 # ----------------------------------------------------------------------
 # CONFIG — edit these
 # ----------------------------------------------------------------------
-INPUT_TIF = r"C:\Users\josie\OneDrive - UCB-O365\Quartz Creek and Restoration\Data\Deer Creek\RGB Products\20260623\20260623-24_deer_creek_orthomosaic_aligend_with_20250901.tif"
-OUTPUT_TIF = r"C:\Users\josie\OneDrive - UCB-O365\Quartz Creek and Restoration\Data\Deer Creek\RGB Products\20260623\wood_segmentation/20260623-24_deer_creek_wood_mask25_aligend_with_20250901.tif"
-
+INPUT_TIF = r"path/to/input.tif"
+OUTPUT_TIF = r"path/to/output.tif"
 
 TILE_SIZE = 1024          # pixels per side — tune to your GPU memory
 OVERLAP_FRACTION = 0.15   # 15% overlap between neighboring tiles
- 
-TEXT_PROMPTS = ["vegetation", "trees", "bushes", "grass", "shrubs"]  # SAM3 text prompts for vegatation
-TEXT_PROMPTS = ["logs", "wood"]  # SAM3 text prompts for vegatation
-CONF = 0.25
-MODEL_WEIGHTS = "sam3.pt"
- 
+
+TEXT_PROMPTS = ["vegetation", "trees", "bushes", "grass", "shrubs"]  # SAM3 text prompts for vegatation OR ["logs", "wood"]  # SAM3 text prompts for vegatation
+CONF = 0.25 #tune to adjust how confident the model needs to be to mask a particular area
+
+
+MODEL_WEIGHTS = "sam3.pt" #download separately and put in the same folder as this script.
+
+# CAN GENERALLY IGNORE THE ONES BELOW, ALTHOUGH CHECK TO MAKE SURE THEY ARE CORRECT
 # 1-indexed band numbers to use as R, G, B. Check your ortho's band
 # order first (some drone outputs are BGR, or have an alpha band as
 # band 4) — e.g. rasterio.open(INPUT_TIF).colorinterp
