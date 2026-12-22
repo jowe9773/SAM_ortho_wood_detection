@@ -4,6 +4,8 @@
 
 ## Before you start
 
+NOTE: FOR CPU ONLY, read through the instructions as you will need to change the environment file a little bit before you create the environment
+
 - [Miniforge](https://github.com/conda-forge/miniforge) or another conda installation
 - [Git](https://git-scm.com/downloads) (or you can download as a zip file
 - A Hugging Face account (for the model weights)
