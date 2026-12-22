@@ -34,11 +34,11 @@ The weights are not included in the repository and do not download automatically
 
 ## 3. Create the conda environment
 
-From the folder that contains `environment.yml`:
+From the folder that contains `sam3-environment.yml`:
 
 ```bash
-conda env create -f environment.yml
-conda activate sam3-wood
+conda env create -f sam3-environment.yml
+conda activate sam3-wenv
 ```
 
 Check that the GPU is visible:
