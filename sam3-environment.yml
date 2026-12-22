@@ -1,0 +1,20 @@
+name: sam3-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - git                  # needed to pip install CLIP from GitHub
+  - numpy
+  - rasterio
+  - pytorch
+  - pytorch-gpu          # NVIDIA GPU build; delete this line on a CPU-only machine
+  - torchvision
+  - pip:
+      # OpenCV (cv2) is installed by ultralytics; don't also add it through conda
+      - ultralytics>=8.4.80   # recent enough for the "quantize" setting
+      - git+https://github.com/ultralytics/CLIP.git   # for SAM3 text prompts
+      - timm
+      - ftfy
+      - regex
+      - iopath
