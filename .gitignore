@@ -3,7 +3,6 @@ __pycache__/
 *.py[codz]
 *$py.class
 *.pt
-*.yml
 
 # C extensions
 *.so
