@@ -1,20 +1,23 @@
-name: sam3-env
+
+name: sam3-pip
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
+  # conda supplies only Python, pip and Git. Everything else comes from pip,
+  # which avoided the DLL clashes seen with conda packages on Windows.
   - python=3.12
   - pip
   - git                  # needed to pip install CLIP from GitHub
-  - numpy
-  - rasterio
-  - pytorch
-  - pytorch-gpu          # NVIDIA GPU build; delete this line on a CPU-only machine
-  - torchvision
   - pip:
-      # OpenCV (cv2) is installed by ultralytics; don't also add it through conda
-      - ultralytics>=8.4.80   # recent enough for the "quantize" setting
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.14.1+cu126   # NVIDIA GPU build; without a GPU, use "torch" and delete the line above
+      - torchvision
+      - ultralytics>=8.4.80
       - git+https://github.com/ultralytics/CLIP.git   # for SAM3 text prompts
+      - rasterio
       - timm
       - ftfy
       - regex
       - iopath
+ 
