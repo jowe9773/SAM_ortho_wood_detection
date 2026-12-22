@@ -4,7 +4,7 @@
 
 ## Before you start
 
-NOTE: FOR CPU ONLY, NAVIGATE TO THE BRANCH FOR CPU ONLY OR IF YOU HAVE AN NVIDIA GPU, NAVIDATE TO THE NVIDIA GPU BRANCH
+NOTE: FOR CPU ONLY, read through the instructions as you will need to change the environment file a little bit before you create the environment
 
 - [Miniforge](https://github.com/conda-forge/miniforge) or another conda installation
 - [Git](https://git-scm.com/downloads) (or you can download as a zip file
