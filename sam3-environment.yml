@@ -1,4 +1,3 @@
-
 name: sam3-env
 channels:
   - conda-forge
@@ -10,14 +9,32 @@ dependencies:
   - pip
   - git                  # needed to pip install CLIP from GitHub
   - pip:
+      # --- PyTorch, NVIDIA GPU build (CUDA 12.6) ---
+      # Keep both +cu126 tags. If torchvision is unpinned, pip picks a newer
+      # non-cu126 build from PyPI (CPU-only on Windows).
+      # RTX 50-series GPU: change cu126 to cu130 in all three lines.
+      # No NVIDIA GPU: delete the --extra-index-url line and both +cu126 tags.
       - --extra-index-url https://download.pytorch.org/whl/cu126
-      - torch==2.14.1+cu126   # NVIDIA GPU build; without a GPU, use "torch" and delete the line above
-      - torchvision
-      - ultralytics>=8.4.80
-      - git+https://github.com/ultralytics/CLIP.git   # for SAM3 text prompts
+      - torch==2.14.1+cu126
+      - torchvision==0.29.1+cu126
+
+      # --- Shared by all three scripts ---
+      - numpy
       - rasterio
-      - timm
+
+      # --- semantic_segmentation_large_image.py ---
+      - ultralytics>=8.4.253
+      - opencv-python        # cv2
+      - git+https://github.com/ultralytics/CLIP.git   # for SAM3 text prompts
+      - timm                 # used by the SAM3 image encoder
       - ftfy
       - regex
       - iopath
- 
+
+      # --- raster_mask_to_polygon.py ---
+      - geopandas            # also installs pyogrio, which writes .shp and .gpkg
+      - shapely>=2
+
+      # --- rasterize_point_cloud.py ---
+      - laspy[lazrs]         # lazrs is needed to read compressed .laz files
+      - pyproj               # reads the CRS from the LAS header when CRS = None
