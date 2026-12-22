@@ -4,8 +4,8 @@ import rasterio
 from rasterio.transform import from_origin
  
 # ---- settings ----
-INPUT_LAS = r"C:\Users\josie\OneDrive - UCB-O365\Quartz Creek and Restoration\Data\Deer Creek\0626_point_clouds_dsms\deer_12032026_tree-free_point_cloud.laz"
-OUTPUT_TIF = r"C:\Users\josie\OneDrive - UCB-O365\Quartz Creek and Restoration\Data\Deer Creek\RGB Products\20260623\processed_on_12082026/points_ortho_v2.tif"
+INPUT_LAS = r"path/to/input.laz"
+OUTPUT_TIF = r"path/to/output.tif"
 RESOLUTION = 0.075      # pixel size, in the cloud's horizontal units
 CLASSES = None         # None = all points, [2] = ground only
 CRS = "EPSG:9674"             # e.g. "EPSG:26913"; None = read from the LAS header

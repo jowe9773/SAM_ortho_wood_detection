@@ -10,8 +10,8 @@ from rasterio.features import shapes
 from shapely.geometry import shape
 
 # ---- Settings ----
-INPUT_TIF = r"C:\Users\josie\OneDrive - UCB-O365\Quartz Creek and Restoration\Data\Deer Creek\RGB Products\20260623\processed_on_12082026\segmentation\valid_data_mask_from_points_ortho_sieved_10_clipped_to_valley_bottom.tif"
-OUTPUT_FILE = r"C:\Users\josie\OneDrive - UCB-O365\Quartz Creek and Restoration\Data\Deer Creek\RGB Products\20260623\processed_on_12082026\segmentation\valid_data_mask_from_points_ortho_sieved_10_clipped_to_valley_bottom.shp"  # .gpkg or .shp
+INPUT_TIF = r"path/to/input.tif" 
+OUTPUT_FILE = r"path/to/output.shp"  # .gpkg or .shp
 BAND = 1
 TARGET_VALUES = None   # None = every nonzero pixel, or a list such as [1] or [255]
 MIN_AREA = 0        # drop polygons smaller than this (CRS units squared)
