@@ -1,29 +1,24 @@
 # SAM_ortho_wood_detection
 
-`sam_whole_image.py` cuts a large orthomosaic GeoTIFF into overlapping tiles, runs SAM3 text-prompted segmentation on each one, and stitches the results into one georeferenced mask.
+`semantic_segmentation_large_image.py` cuts a large orthomosaic GeoTIFF into overlapping tiles, runs SAM3 text-prompted segmentation on each one, and stitches the results into one georeferenced mask.
 
 ## Before you start
 
-NOTE: FOR CPU ONLY, read through the instructions as you will need to change the environment file a little bit before you create the environment
-
 - [Miniforge](https://github.com/conda-forge/miniforge) or another conda installation
-- [Git](https://git-scm.com/downloads) (or you can download as a zip file
+- [Git](https://git-scm.com/downloads)
 - A Hugging Face account (for the model weights)
 - An NVIDIA GPU is strongly recommended
 
+On Windows, run the commands below in Miniforge Prompt.
 
 ## 1. Download the repository
 
-In the terminal, navigate to where you want to download the repository. Then:
-
 ```bash
-git clone https://github.com/jowe9773/SAM_ortho_wood_detection.git SAM_ortho_wood_detection
+git clone <REPOSITORY_URL> SAM_ortho_wood_detection
 cd SAM_ortho_wood_detection
 ```
 
-OR
-
-You can choose **Download ZIP** there and unzip it and move it to the directory where you want to save the repository
+Replace `<REPOSITORY_URL>` with the address from the green **Code** button on the GitHub page. You can also choose **Download ZIP** there and unzip it.
 
 ## 2. Get the SAM3 weights
 
@@ -32,15 +27,15 @@ The weights are not included in the repository and do not download automatically
 1. Sign in to Hugging Face and open https://huggingface.co/facebook/sam3
 2. Request access and wait for approval.
 3. Under **Files and versions**, download `sam3.pt`.
-4. Put `sam3.pt` in the same folder as `sam_whole_image.py`.fd
+4. Put `sam3.pt` in the same folder as `semantic_segmentation_large_image.py`.
 
 ## 3. Create the conda environment
 
-From the folder that contains `sam3-environment.yml`:
+From the folder that contains `environment.yml`:
 
 ```bash
-conda env create -f sam3-environment.yml
-conda activate sam3-env
+conda env create -f environment.yml
+conda activate sam3-pip
 ```
 
 Check that the GPU is visible:
@@ -49,11 +44,11 @@ Check that the GPU is visible:
 python -c "import torch; print(torch.cuda.is_available())"
 ```
 
-This should print `True`. On a machine without an NVIDIA GPU, delete the `pytorch-gpu` line from `environment.yml` before creating the environment.
+This should print `True`. On a machine without an NVIDIA GPU, before creating the environment, change `torch==2.14.1+cu126` to `torch` in `environment.yml` and delete the `--extra-index-url` line.
 
 ## 4. Edit the settings
 
-Open `sam_whole_image.py` and edit the `CONFIG` block near the top.
+Open `semantic_segmentation_large_image.py` and edit the `CONFIG` block near the top.
 
 | Setting | What to put there |
 | --- | --- |
@@ -77,8 +72,8 @@ python -c "import rasterio; print(rasterio.open(r'path/to/input.tif').colorinter
 Run it from the folder that contains `sam3.pt`:
 
 ```bash
-conda activate sam3-wood
-python sam_whole_image.py
+conda activate sam3-pip
+python semantic_segmentation_large_image.py
 ```
 
 Progress is printed for each tile. The output is a single-band GeoTIFF with the same size and georeferencing as the input: **255** where something matched your prompts and **0** elsewhere. The progress messages say "wood px" whatever prompts you use.
@@ -89,5 +84,6 @@ Progress is printed for each tile. The output is a single-band GeoTIFF with the 
 | --- | --- |
 | `sam3.pt` not found | Check that it is in the folder you are running from. |
 | Error mentioning `clip` | `pip uninstall clip -y`, then `pip install git+https://github.com/ultralytics/CLIP.git` |
+| DLL error mentioning `pyexpat` or `expat` (Windows) | Make `import pyexpat` the first import in the script. |
 | GPU out of memory | Lower `TILE_SIZE`. |
 | GPU check prints `False` | Update your NVIDIA driver, then recreate the environment. |
