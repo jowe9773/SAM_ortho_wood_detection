@@ -9,7 +9,6 @@
 - A Hugging Face account (for the model weights)
 - An NVIDIA GPU is strongly recommended
 
-On Windows, run the commands below in Miniforge Prompt.
 
 ## 1. Download the repository
 
