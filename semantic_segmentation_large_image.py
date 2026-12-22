@@ -33,7 +33,7 @@ OUTPUT_TIF = r"path/to/output.tif"  # e.g. "CLIPPED_deer_creek_orthophoto_120820
 TILE_SIZE = 1024          # pixels per side — tune to your GPU memory
 OVERLAP_FRACTION = 0.15   # 15% overlap between neighboring tiles
 
-TEXT_PROMPTS = ["logs", "wood"] #["vegetation", "trees", "bushes", "grass", "shrubs"]  # SAM3 text prompts for vegatation OR ["logs", "wood"]  # SAM3 text prompts for vegatation
+TEXT_PROMPTS = ["vegetation", "trees", "bushes", "grass", "shrubs"]  # SAM3 text prompts for vegatation OR ["logs", "wood"]  # SAM3 text prompts for vegatation
 CONF = 0.25 #tune to adjust how confident the model needs to be to mask a particular area
 
 
