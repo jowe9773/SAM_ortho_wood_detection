@@ -30,15 +30,15 @@ The weights are not included in the repository and do not download automatically
 1. Sign in to Hugging Face and open https://huggingface.co/facebook/sam3
 2. Request access and wait for approval.
 3. Under **Files and versions**, download `sam3.pt`.
-4. Put `sam3.pt` in the same folder as `sam_whole_image.py`.
+4. Put `sam3.pt` in the same folder as `sam_whole_image.py`.fd
 
 ## 3. Create the conda environment
 
-From the folder that contains `environment.yml`:
+From the folder that contains `sam3-environment.yml`:
 
 ```bash
-conda env create -f environment.yml
-conda activate sam3-wood
+conda env create -f sam3-environment.yml
+conda activate sam3-env
 ```
 
 Check that the GPU is visible:
